@@ -1,48 +1,33 @@
-export type UserRole = 'instructor' | 'student'
-
-export type Class = {
+export type Group = {
   id: string
-  instructor_id: string
   name: string
-  institution: string
   invite_code: string
-  start_date: string | null
-  end_date: string | null
+  owner_id: string
   created_at: string
 }
 
-export type ClassWithStats = Class & {
-  enrollment_count: number
-  unanswered_qna_count: number
-}
-
-export type Enrollment = {
+export type GroupMember = {
   id: string
-  class_id: string
+  group_id: string
   user_id: string
-  status: 'active' | 'inactive'
-  enrolled_at: string
+  joined_at: string
 }
 
-export type EnrollmentWithEmail = Enrollment & {
-  email: string
-}
-
-export type Post = {
+export type Item = {
   id: string
-  class_id: string
-  author_id: string
-  type: 'notice' | 'qna'
-  title: string
-  content: string
-  link_url: string | null
-  parent_id: string | null
+  group_id: string
+  name: string
+  quantity: number
+  price: number | null
+  is_checked: boolean
+  is_urgent: boolean
+  is_favorite: boolean
+  added_by: string | null
+  added_by_email: string | null
+  checked_by: string | null
+  checked_by_email: string | null
+  checked_at: string | null
   created_at: string
-  updated_at: string
-}
-
-export type PostWithAnswer = Post & {
-  answer: Post | null
 }
 
 export type ActionResult<T = void> =

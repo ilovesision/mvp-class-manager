@@ -32,7 +32,7 @@ export default function LoginPage() {
       return
     }
 
-    router.push('/dashboard')
+    router.push('/groups')
     router.refresh()
   }
 
@@ -41,7 +41,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">로그인</CardTitle>
-          <CardDescription>수업 관리 플랫폼에 오신 것을 환영합니다</CardDescription>
+          <CardDescription>공유 장보기 리스트에 오신 것을 환영합니다</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

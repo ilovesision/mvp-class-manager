@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: '수업 관리',
-  description: '강사와 수강생을 위한 수업 관리 플랫폼',
+  title: '공유 장보기 리스트',
+  description: '룸메이트, 가족과 함께 쓰는 장보기 목록 앱',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

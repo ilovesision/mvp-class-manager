@@ -8,7 +8,6 @@ import type { User } from '@supabase/supabase-js'
 
 export default function Header({ user }: { user: User }) {
   const router = useRouter()
-  const isInstructor = user.app_metadata?.role === 'instructor'
 
   async function handleLogout() {
     const supabase = createClient()
@@ -19,14 +18,12 @@ export default function Header({ user }: { user: User }) {
 
   return (
     <header className="border-b bg-background sticky top-0 z-10">
-      <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-        <Link href="/dashboard" className="font-semibold text-base hover:opacity-80 transition-opacity">
-          수업 관리
+      <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+        <Link href="/groups" className="font-semibold text-base hover:opacity-80 transition-opacity">
+          장보기 리스트
         </Link>
         <div className="flex items-center gap-3">
-          <span className="text-sm text-muted-foreground hidden sm:block">
-            {isInstructor ? '강사' : '수강생'} · {user.email}
-          </span>
+          <span className="text-sm text-muted-foreground">{user.email}</span>
           <Button variant="ghost" size="sm" onClick={handleLogout}>
             로그아웃
           </Button>
